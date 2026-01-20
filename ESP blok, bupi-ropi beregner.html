@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lokal anæstetika – ESP ropi → tilladt bupi</title>
+  <style>
+    :root{
+      --bg:#0b1020; --card:#121a33; --text:#eaf0ff;
+      --line:rgba(255,255,255,.12); --accent:#7aa7ff; --warn:#ffcc66; --bad:#ff6b6b; --ok:#7dffb2;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    body{ margin:0; background: radial-gradient(900px 500px at 10% 0%, rgba(122,167,255,.25), transparent 60%),
+                         radial-gradient(900px 500px at 90% 20%, rgba(125,255,178,.18), transparent 60%),
+                         var(--bg);
+          color:var(--text); }
+    .wrap{ max-width: 920px; margin: 24px auto; padding: 0 16px 32px; }
+    h1{ font-size: 22px; margin: 18px 0 10px; letter-spacing:.2px; }
+    .sub{ color: rgba(234,240,255,.78); margin: 0 0 18px; line-height:1.4; }
+    .grid{ display:grid; grid-template-columns: 1fr; gap: 14px; }
+    @media(min-width:900px){ .grid{ grid-template-columns: 1.1fr .9fr; } }
+    .card{
+      background: linear-gradient(180deg, rgba(18,26,51,.95), rgba(18,26,51,.80));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .row{ display:grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media(min-width:520px){ .row{ grid-template-columns: 1fr 1fr; } }
+    label{ font-size: 12px; color: rgba(234,240,255,.75); display:block; margin: 0 0 6px; }
+    input, select{
+      width:100%;
+      box-sizing:border-box;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+    }
+    input:focus, select:focus{ border-color: rgba(122,167,255,.55); box-shadow: 0 0 0 3px rgba(122,167,255,.18); }
+    .btnbar{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px; }
+    button{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(122,167,255,.18);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 650;
+      letter-spacing:.2px;
+    }
+    button.primary{ background: rgba(122,167,255,.28); border-color: rgba(122,167,255,.45); }
+    button:active{ transform: translateY(1px); }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px; border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      font-size: 12px;
+      color: rgba(234,240,255,.8);
+    }
+    .out{ margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .kpi{ display:grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media(min-width:520px){ .kpi{ grid-template-columns: 1fr 1fr; } }
+    .kpi3{ display:grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media(min-width:520px){ .kpi3{ grid-template-columns: 1fr 1fr; } }
+    @media(min-width:760px){ .kpi3{ grid-template-columns: 1fr 1fr 1fr; } }
+    .box{
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.16);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .big{ font-size: 28px; font-weight: 800; line-height:1.1; }
+    .small{ color: rgba(234,240,255,.72); font-size: 12px; margin-top: 6px; line-height:1.35; }
+    .status{ margin-top: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); }
+    .status.ok{ background: rgba(125,255,178,.10); border-color: rgba(125,255,178,.25); }
+    .status.warn{ background: rgba(255,204,102,.10); border-color: rgba(255,204,102,.25); }
+    .status.bad{ background: rgba(255,107,107,.10); border-color: rgba(255,107,107,.25); }
+    .foot{ font-size: 12px; color: rgba(234,240,255,.68); margin-top: 12px; line-height:1.45; }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; white-space: pre-wrap; }
+
+    /* Avanceret fold-ud sektion */
+    details.adv{
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(0,0,0,.14);
+    }
+    details.adv summary{
+      cursor: pointer;
+      font-weight: 700;
+      color: rgba(234,240,255,.85);
+      list-style: none;
+    }
+    details.adv summary::-webkit-details-marker{ display:none; }
+    details.adv summary::before{
+      content: "▸";
+      display: inline-block;
+      margin-right: 8px;
+      opacity: .9;
+      transform: translateY(-1px);
+    }
+    details.adv[open] summary::before{ content: "▾"; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>ESP ropivacain → tilladt bupivacain 0,25%</h1>
+    <p class="sub">
+      Beregner hvor meget <b>bupivacain 0,25%</b> kirurgerne kan give, baseret på hvor stor en andel af ropivacain-maks der allerede er brugt til ESP blok.
+      <span class="pill">Model: “% af maks” er additiv</span>
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row">
+          <div>
+            <label for="sex">Køn</label>
+            <select id="sex">
+              <option value="" selected>Vælg…</option>
+              <option value="male">Mand</option>
+              <option value="female">Kvinde</option>
+            </select>
+          </div>
+          <div>
+            <label for="ht">Højde (cm)</label>
+            <input id="ht" type="number" inputmode="decimal" min="0" step="1" placeholder="fx 178" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="wt">Aktuel vægt (kg)</label>
+            <input id="wt" type="number" inputmode="decimal" min="1" step="0.1" placeholder="fx 78" />
+          </div>
+          <div>
+            <label for="ropiVol">Ropivacain volumen til ESP (mL)</label>
+            <input id="ropiVol" type="number" inputmode="decimal" min="0" step="1" placeholder="fx 40" />
+          </div>
+        </div>
+
+        <!-- Ropivacain koncentration (IKKE avanceret) -->
+        <div class="row">
+          <div>
+            <label for="ropiConcSel">Ropivacain koncentration</label>
+            <select id="ropiConcSel">
+              <option value="0.2">0,20%</option>
+              <option value="0.25" selected>0,25%</option>
+              <option value="0.375">0,375%</option>
+              <option value="0.5">0,50%</option>
+              <option value="custom">Anden…</option>
+            </select>
+          </div>
+          <div>
+            <label for="ropiConcCustom">Hvis alternativ koncentration: %</label>
+            <input id="ropiConcCustom" type="number" inputmode="decimal" min="0" step="0.01" placeholder="fx 0,3" disabled />
+          </div>
+        </div>
+
+        <!-- Avanceret: kun maks-doser -->
+        <details class="adv">
+          <summary>Avanceret: toksiske maks-doser (valgfrit)</summary>
+
+          <div class="row" style="margin-top:10px;">
+            <div>
+              <label for="ropiMax">Maks ropivacain (mg/kg) <span style="opacity:.75;"></span></label>
+              <input id="ropiMax" type="number" inputmode="decimal" min="0" step="0.1" value="4" />
+            </div>
+            <div>
+              <label for="bupiMax">Maks bupivacain (mg/kg) <span style="opacity:.75;"></span></label>
+              <input id="bupiMax" type="number" inputmode="decimal" min="0" step="0.1" value="2.5" />
+            </div>
+          </div>
+
+          <div class="foot" style="margin-top:10px;">
+            Standardværdier bruges automatisk, hvis du ikke ændrer noget.
+          </div>
+        </details>
+
+        <div class="btnbar">
+          <button class="primary" id="calcBtn">Beregn</button>
+          <button id="resetBtn">Nulstil</button>
+        </div>
+
+        <div class="foot">
+          <b>IBW:</b> Devine-formlen: Mand = 50 + 0,9·(cm−152,4), Kvinde = 45,5 + 0,9·(cm−152,4).<br>
+          <b>Doseringsvægt:</b> IBW, medmindre ABW er lavere.<br>
+          <b>OBS:</b> Brug reduceret dosis ved ældre, gravide og børn. Forsigtighed ved lever-, nyre- og/eller hjertesvigt.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="out">
+          <div class="kpi">
+            <div class="box">
+              <div class="big" id="allowMl">— mL</div>
+              <div class="small">Tilladt bupivacain <b>0,25%</b> (mL)</div>
+            </div>
+            <div class="box">
+              <div class="big" id="allowMg">— mg</div>
+              <div class="small">Tilladt bupivacain (mg)</div>
+            </div>
+          </div>
+
+          <div class="kpi">
+            <div class="box">
+              <div class="big" id="ropiPct">— %</div>
+              <div class="small">Ropivacain brugt af maks</div>
+            </div>
+            <div class="box">
+              <div class="big" id="remainPct">— %</div>
+              <div class="small">Resterende “%-budget” til bupivacain</div>
+            </div>
+          </div>
+
+          <div class="kpi3">
+            <div class="box">
+              <div class="big" id="ibwOut">— kg</div>
+              <div class="small">IBW (Devine)</div>
+            </div>
+            <div class="box">
+              <div class="big" id="doseWOut">— kg</div>
+              <div class="small">Doseringsvægt</div>
+            </div>
+            <div class="box">
+              <div class="big" id="actWOut">— kg</div>
+              <div class="small">Aktuel vægt</div>
+            </div>
+          </div>
+
+          <div class="status" id="statusBox">
+            Indtast data og tryk <b>Beregn</b>.
+          </div>
+
+          <div class="foot">
+            <div><b>Detaljer</b></div>
+            <div class="mono" id="details">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="foot">
+      <b>Vigtigt:</b> Hjælpeværktøj. Tager ikke højde for injektionssted, absorption, fraktioneret dosering, øvrige LA-kilder, komorbiditet m.m.
+      Ved mistanke om LAST: følg lokale instrukser. Lavet af Filip Alsted Brinch Pedersen, Sygehus Lillebaelt, Vejle.
+    </p>
+  </div>
+
+<script>
+(function(){
+  const $ = (id)=>document.getElementById(id);
+
+  const sex = $("sex");
+  const ht = $("ht");
+  const wt = $("wt");
+  const ropiVol = $("ropiVol");
+  const ropiConcSel = $("ropiConcSel");
+  const ropiConcCustom = $("ropiConcCustom");
+  const ropiMax = $("ropiMax");
+  const bupiMax = $("bupiMax");
+
+  const allowMl = $("allowMl");
+  const allowMg = $("allowMg");
+  const ropiPct = $("ropiPct");
+  const remainPct = $("remainPct");
+  const statusBox = $("statusBox");
+  const details = $("details");
+  const ibwOut = $("ibwOut");
+  const doseWOut = $("doseWOut");
+  const actWOut = $("actWOut");
+
+  function toNumber(v){
+    const n = Number(String(v).replace(",", "."));
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function mgPerMlFromPercent(pct){
+    // 1% = 10 mg/mL
+    return pct * 10;
+  }
+
+  function round(n, d=1){
+    if(!Number.isFinite(n)) return "—";
+    const f = Math.pow(10, d);
+    return (Math.round(n * f) / f).toFixed(d);
+  }
+
+  function setStatus(kind, msg){
+    statusBox.className = "status " + (kind || "");
+    statusBox.innerHTML = msg;
+  }
+
+  function getRopiPercent(){
+    const sel = ropiConcSel.value;
+    if(sel === "custom"){
+      return toNumber(ropiConcCustom.value);
+    }
+    return toNumber(sel);
+  }
+
+  function calcIBW(sexVal, heightCm){
+    // Devine (cm): M = 50 + 0.9*(cm-152.4), F = 45.5 + 0.9*(cm-152.4)
+    const base = (sexVal === "male") ? 50 : 45.5;
+    const ibw = base + 0.9 * (heightCm - 152.4);
+    return Math.max(0, ibw);
+  }
+
+  function calc(){
+    const sexVal = sex.value;
+    const h = toNumber(ht.value);
+    const wAct = toNumber(wt.value);
+    const vR = toNumber(ropiVol.value);
+    const cR = getRopiPercent();
+    const ropiMaxMgKg = toNumber(ropiMax.value);
+    const bupiMaxMgKg = toNumber(bupiMax.value);
+
+    if(sexVal !== "male" && sexVal !== "female"){
+      setStatus("warn","Vælg <b>køn</b>.");
+      return null;
+    }
+    if(!Number.isFinite(h) || h <= 0){
+      setStatus("warn","Angiv en gyldig <b>højde</b> (cm).");
+      return null;
+    }
+    if(!Number.isFinite(wAct) || wAct <= 0){
+      setStatus("warn","Angiv en gyldig <b>aktuel vægt</b> (kg).");
+      return null;
+    }
+    if(!Number.isFinite(vR) || vR < 0){
+      setStatus("warn","Angiv et gyldigt <b>ropivacain-volumen</b> (mL).");
+      return null;
+    }
+    if(!Number.isFinite(cR) || cR <= 0){
+      setStatus("warn","Angiv en gyldig <b>ropivacain-koncentration</b> (%).");
+      return null;
+    }
+    if(!Number.isFinite(ropiMaxMgKg) || ropiMaxMgKg <= 0 || !Number.isFinite(bupiMaxMgKg) || bupiMaxMgKg <= 0){
+      setStatus("warn","Tjek <b>maks-doser</b> (mg/kg).");
+      return null;
+    }
+
+    const ibw = calcIBW(sexVal, h);
+    const wDose = Math.min(wAct, ibw); // brug IBW, men hvis IBW > aktuel vægt, brug aktuel
+
+    // outputs for weights
+    ibwOut.textContent = `${round(ibw, 1)} kg`;
+    doseWOut.textContent = `${round(wDose, 1)} kg`;
+    actWOut.textContent = `${round(wAct, 1)} kg`;
+
+    const ropiMgMl = mgPerMlFromPercent(cR);
+    const ropiDoseMg = vR * ropiMgMl;
+    const ropiMaxMg = wDose * ropiMaxMgKg;
+    const fracUsed = ropiMaxMg > 0 ? ropiDoseMg / ropiMaxMg : NaN;
+
+    const remainingFrac = Math.max(0, 1 - fracUsed);
+
+    const bupiMaxMg = wDose * bupiMaxMgKg;
+    const allowBupiMg = Math.max(0, remainingFrac * bupiMaxMg);
+
+    // bupi 0.25% = 2.5 mg/mL
+    const bupiMgMl = 2.5;
+    const allowBupiMl = allowBupiMg / bupiMgMl;
+
+    // UI
+    allowMl.textContent = `${round(allowBupiMl, 1)} mL`;
+    allowMg.textContent = `${round(allowBupiMg, 0)} mg`;
+    ropiPct.textContent = `${round(fracUsed * 100, 0)} %`;
+    remainPct.textContent = `${round(remainingFrac * 100, 0)} %`;
+
+    const warnHigh = fracUsed >= 1;
+    const warnNear = fracUsed >= 0.85 && fracUsed < 1;
+
+    if(warnHigh){
+      setStatus("bad", "Ropivacain er <b>på/over maks</b> ud fra doseringsvægten → tilladt bupivacain sættes til <b>0</b>.");
+    } else if(warnNear){
+      setStatus("warn", "Ropivacain ligger <b>tæt på maks</b> ud fra doseringsvægten. Dobbelttjek tal og øvrige LA-kilder.");
+    } else {
+      setStatus("ok", "Beregning udført - husk altid lokale retningslinjer og klinisk vurdering");
+    }
+
+    const sexTxt = (sexVal === "male") ? "Mand" : "Kvinde";
+
+    details.textContent =
+      `Køn/højde: ${sexTxt}, ${round(h,0)} cm\n` +
+      `IBW (Devine): ${round(ibw,1)} kg  →  doseringsvægt: ${round(wDose,1)} kg (min[aktuel, IBW])\n\n` +
+      `Ropivacain: ${round(vR,1)} mL × ${round(ropiMgMl,2)} mg/mL (${round(cR,3)}%) = ${round(ropiDoseMg,0)} mg\n` +
+      `Ropi maks: ${round(ropiMaxMgKg,2)} mg/kg × ${round(wDose,1)} kg = ${round(ropiMaxMg,0)} mg\n` +
+      `Brugt: ${round(fracUsed*100,1)}%  →  Resterende: ${round(remainingFrac*100,1)}%\n\n` +
+      `Bupi maks: ${round(bupiMaxMgKg,2)} mg/kg × ${round(wDose,1)} kg = ${round(bupiMaxMg,0)} mg\n` +
+      `Tilladt bupi (0,25%): ${round(allowBupiMg,0)} mg = ${round(allowBupiMl,1)} mL (2,5 mg/mL)`;
+
+    return true;
+  }
+
+  ropiConcSel.addEventListener("change", ()=>{
+    const isCustom = ropiConcSel.value === "custom";
+    ropiConcCustom.disabled = !isCustom;
+    if(isCustom) ropiConcCustom.focus();
+  });
+
+  $("calcBtn").addEventListener("click", calc);
+
+  ["input","change"].forEach(evt=>{
+    [sex, ht, wt, ropiVol, ropiConcCustom, ropiMax, bupiMax, ropiConcSel].forEach(el=>{
+      el.addEventListener(evt, ()=>{
+        if(allowMl.textContent !== "— mL") calc();
+      });
+    });
+  });
+
+  $("resetBtn").addEventListener("click", ()=>{
+    sex.value = "";
+    ht.value = "";
+    wt.value = "";
+    ropiVol.value = "";
+    ropiConcSel.value = "0.25";
+    ropiConcCustom.value = "";
+    ropiConcCustom.disabled = true;
+    ropiMax.value = "4";
+    bupiMax.value = "2.5";
+
+    allowMl.textContent = "— mL";
+    allowMg.textContent = "— mg";
+    ropiPct.textContent = "— %";
+    remainPct.textContent = "— %";
+    ibwOut.textContent = "— kg";
+    doseWOut.textContent = "— kg";
+    actWOut.textContent = "— kg";
+    details.textContent = "—";
+    setStatus("", "Indtast data og tryk <b>Beregn</b>.");
+  });
+
+})();
+</script>
+</body>
+</html>
